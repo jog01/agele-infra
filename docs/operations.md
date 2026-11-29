@@ -20,6 +20,12 @@ flowchart LR
 
 Migrations must stay backward compatible with the previous release (add columns before using them, drop them a release later), because old pods serve while new ones start.
 
+Before deploying a backend release with bundled demo logos, merge the chart
+change that supplies `DEMO_ASSET_ORIGIN` to the API and feed through the shared
+backend environment. The chart derives it from the public HTTPS API hostname:
+`https://staging-api.agele.xyz` in staging and `https://api.agele.xyz` in
+production. The backend requires it in production when using the demo chain.
+
 ## Roll back
 
 Revert the tag bump PR. The previous images are still in GHCR. A migration is not reverted automatically: if it must be, ship a new forward migration.

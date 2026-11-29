@@ -31,6 +31,8 @@ app.kubernetes.io/name: agele-{{ . }}
   value: "redis://:$(REDIS_PASSWORD)@{{ .Values.redis.host }}:6379"
 - name: CORS_ORIGINS
   value: "https://{{ .Values.domain }}"
+- name: DEMO_ASSET_ORIGIN
+  value: "https://{{ .Values.apiHost | default (printf "api.%s" .Values.domain) }}"
 - name: HELIUS_WEBHOOK_URL
   value: "https://{{ .Values.apiHost | default (printf "api.%s" .Values.domain) }}/v1/webhooks/helius"
 {{- end }}
